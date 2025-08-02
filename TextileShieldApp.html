@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TextileShield App</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      background: #f0fdfb;
+      color: #222;
+    }
+
+    header {
+      background: #2a9d8f;
+      color: white;
+      padding: 1rem;
+      text-align: center;
+    }
+
+    main {
+      padding: 1rem;
+    }
+
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    .card {
+      background: white;
+      border-radius: 12px;
+      margin: 1rem 0;
+      padding: 1rem;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .button {
+      background: #2a9d8f;
+      color: white;
+      border: none;
+      padding: 0.6rem 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    nav {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      display: flex;
+      justify-content: space-around;
+      background: #264653;
+    }
+
+    nav button {
+      flex-grow: 1;
+      padding: 1rem;
+      border: none;
+      background: #264653;
+      color: white;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    nav button.active {
+      background: #2a9d8f;
+    }
+
+    .product {
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .popup {
+      background: rgba(0, 0, 0, 0.6);
+      position: fixed;
+      top: 0; left: 0;
+      height: 100%; width: 100%;
+      display: none;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .popup-content {
+      background: white;
+      padding: 2rem;
+      border-radius: 10px;
+      max-width: 90%;
+      text-align: center;
+    }
+
+    .close {
+      background: red;
+      color: white;
+      border: none;
+      padding: 0.4rem 0.8rem;
+      float: right;
+      cursor: pointer;
+    }
+
+    .small {
+      font-size: 0.9rem;
+      color: #555;
+    }
+
+    h3 {
+      margin: 0.5rem 0 0.2rem;
+    }
+
+    ul.features {
+      padding-left: 1.2rem;
+    }
+  </style>
+</head>
+<body>
+<header>
+  <h1>🛡️ TextileShield App</h1>
+  <p>Smart Mosquito-Protective Wearables</p>
+</header>
+
+<main>
+  <!-- Dashboard -->
+  <div id="dashboard" class="tab-content active">
+    <div class="card">
+      <h2>🦟 Mosquito Activity</h2>
+      <p>Status: <strong id="mosquito-status">High Risk</strong></p>
+      <button class="button" onclick="toggleMosquitoAlert()">Toggle Alert</button>
+    </div>
+    <div class="card">
+      <h2>📈 System Health</h2>
+      <p>IoT Uptime: 99.2%</p>
+      <p>Last Fabric Scan: 3 hrs ago</p>
+    </div>
+  </div>
+
+  <!-- Product Line -->
+  <div id="products" class="tab-content">
+    <h2>👕 Product Line</h2>
+
+    <div class="product">
+      <h3>1. EcoDaily Wear</h3>
+      <p>Everyday protective wear for urban use.</p>
+      <ul class="features">
+        <li>Citronella & Lemongrass microcapsule infusion</li>
+        <li>Heat-activated sensor & mobile alert</li>
+        <li>Lightweight organic cotton</li>
+      </ul>
+      <button class="button" onclick="showPopup('EcoDaily Wear: Detected 2 high-risk zones today.')">View Smart Log</button>
+    </div>
+
+    <div class="product">
+      <h3>2. KidsGuard Line</h3>
+      <p>Play-safe mosquito-repelling clothing for children.</p>
+      <ul class="features">
+        <li>Fun, colorful protective prints</li>
+        <li>Embedded soft-buzz alarm on detection</li>
+        <li>Low-voltage wearable patch</li>
+      </ul>
+      <button class="button" onclick="showPopup('KidsGuard: 1 buzz alert sent this morning at school.')">Simulate Alert</button>
+    </div>
+
+    <div class="product">
+      <h3>3. WorkerShield Gear</h3>
+      <p>Protective outdoor fieldwear for labor workers.</p>
+      <ul class="features">
+        <li>Solar-powered IoT sensors</li>
+        <li>UV-block & self-cleaning tech</li>
+        <li>Repellent layer good for 40+ washes</li>
+      </ul>
+      <button class="button" onclick="showPopup('WorkerShield: Auto-refill triggered via solar panel.')">Simulate Auto-Refill</button>
+    </div>
+
+    <div class="product">
+      <h3>4. HomeGuard Textiles</h3>
+      <p>Household curtains and bed nets with mosquito protection.</p>
+      <ul class="features">
+        <li>Smart curtain rod sensors</li>
+        <li>Linen-cotton eco fabric blend</li>
+        <li>Room-by-room activity reporting</li>
+      </ul>
+      <button class="button" onclick="showPopup('HomeGuard: Bedroom sensor detected motion at 2 AM.')">View Room Data</button>
+    </div>
+
+    <div class="product">
+      <h3>5. CommunityCare Kits</h3>
+      <p>Protection kits for schools and clinics.</p>
+      <ul class="features">
+        <li>Includes mobile dashboard for teachers</li>
+        <li>Bulk nets, covers, smart monitor hub</li>
+        <li>Health data shared with authorities</li>
+      </ul>
+      <button class="button" onclick="showPopup('CommunityCare: Clinic hub synced with 23 devices.')">Show Sync Status</button>
+    </div>
+  </div>
+
+  <!-- Tips -->
+  <div id="tips" class="tab-content">
+    <div class="card">
+      <h2>💡 Prevention Tips</h2>
+      <ul>
+        <li>Recharge textiles weekly with repellent drops</li>
+        <li>Check IoT app dashboard before going outdoors</li>
+        <li>Use HomeGuard curtains at night with windows open</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Profile -->
+  <div id="profile" class="tab-content">
+    <div class="card">
+      <h2>👤 My Profile</h2>
+      <p>Name: <strong>Karla da Silva</strong></p>
+      <p>Location: São Paulo</p>
+      <p>Connected Device: EcoDaily Shirt</p>
+      <p>App Version: 1.6.2</p>
+    </div>
+  </div>
+</main>
+
+<!-- Navigation -->
+<nav>
+  <button class="active" onclick="switchTab('dashboard', this)">Dashboard</button>
+  <button onclick="switchTab('products', this)">Products</button>
+  <button onclick="switchTab('tips', this)">Tips</button>
+  <button onclick="switchTab('profile', this)">Profile</button>
+</nav>
+
+<!-- Popup -->
+<div class="popup" id="popup">
+  <div class="popup-content">
+    <button class="close" onclick="closePopup()">✖</button>
+    <p id="popup-text">...</p>
+  </div>
+</div>
+
+<script>
+  function switchTab(tabId, element) {
+    document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+    document.getElementById(tabId).classList.add('active');
+
+    document.querySelectorAll('nav button').forEach(btn => btn.classList.remove('active'));
+    element.classList.add('active');
+  }
+
+  function toggleMosquitoAlert() {
+    const el = document.getElementById('mosquito-status');
+    el.textContent = (el.textContent === 'High Risk') ? 'Safe' : 'High Risk';
+  }
+
+  function showPopup(text) {
+    document.getElementById('popup-text').textContent = text;
+    document.getElementById('popup').style.display = 'flex';
+  }
+
+  function closePopup() {
+    document.getElementById('popup').style.display = 'none';
+  }
+</script>
+</body>
+</html>
